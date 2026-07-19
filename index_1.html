@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fracciones Generatrices — Guía de estudio 7°</title>
+<style>
+  :root{
+    --paper:#F5F6F2;
+    --paper-2:#ffffff;
+    --grid-line:#DCE2DD;
+    --ink:#1B2430;
+    --ink-soft:#4B5563;
+    --exacto:#1B998B;
+    --exacto-bg:#E6F5F2;
+    --puro:#D64550;
+    --puro-bg:#FBEAEA;
+    --mixto:#6C5CE7;
+    --mixto-bg:#EFEBFC;
+    --gold:#F2B705;
+    --radius:14px;
+    --serif: Georgia, 'Times New Roman', ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/34px 100%,
+      var(--paper);
+    line-height:1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  a{color:var(--exacto);}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 22px 40px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+    border:1px solid var(--grid-line);
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:22px;
+  }
+  .fraction-title{
+    display:inline-block;
+    font-family:var(--serif);
+    font-weight:700;
+  }
+  .fraction-title .num{
+    display:block;
+    font-size:clamp(34px,7vw,64px);
+    padding-bottom:10px;
+  }
+  .fraction-title .bar{
+    display:block;
+    height:5px;
+    background:var(--ink);
+    border-radius:3px;
+    margin:0 auto 10px;
+    width:100%;
+  }
+  .fraction-title .den{
+    display:block;
+    font-size:clamp(20px,4vw,32px);
+    color:var(--puro);
+  }
+  .hero p.sub{
+    max-width:520px;
+    margin:22px auto 0;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  /* ---------- INTRO CALLOUT ---------- */
+  .callout{
+    background:var(--paper-2);
+    border:1px solid var(--grid-line);
+    border-left:6px solid var(--gold);
+    border-radius:var(--radius);
+    padding:18px 22px;
+    margin:26px 0;
+    font-size:15.5px;
+  }
+  .callout strong{color:var(--ink);}
+  .callout.tip{border-left-color:var(--exacto);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  h2.section-title{
+    font-family:var(--serif);
+    font-size:26px;
+    margin:56px 0 6px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h2.section-title .n{
+    font-family:var(--mono);
+    font-size:15px;
+    color:#fff;
+    background:var(--ink);
+    border-radius:6px;
+    padding:2px 8px;
+  }
+  p.section-lead{color:var(--ink-soft); margin-top:2px; margin-bottom:22px;}
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--grid-line);
+    border-radius:var(--radius);
+    padding:26px;
+    margin-bottom:20px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  }
+  .card.exacto{border-top:5px solid var(--exacto);}
+  .card.puro{border-top:5px solid var(--puro);}
+  .card.mixto{border-top:5px solid var(--mixto);}
+
+  .card h3{
+    font-family:var(--serif);
+    font-size:21px;
+    margin:0 0 8px;
+  }
+  .card.exacto h3{color:var(--exacto);}
+  .card.puro h3{color:var(--puro);}
+  .card.mixto h3{color:var(--mixto);}
+
+  .diagram{width:100%; max-width:420px; display:block; margin:16px auto;}
+
+  .rule-box{
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:14.5px;
+    margin:16px 0;
+  }
+  .rule-box ul{margin:6px 0 0; padding-left:20px;}
+  .exacto .rule-box{background:var(--exacto-bg);}
+  .puro .rule-box{background:var(--puro-bg);}
+  .mixto .rule-box{background:var(--mixto-bg);}
+
+  .example{
+    font-family:var(--mono);
+    font-size:14.5px;
+    background:var(--ink);
+    color:#F5F6F2;
+    border-radius:10px;
+    padding:14px 16px;
+    overflow-x:auto;
+  }
+
+  .periodo{
+    text-decoration: overline;
+    text-decoration-thickness: 2px;
+    padding-top:2px;
+  }
+
+  /* ---------- SUMMARY TABLE ---------- */
+  table.summary{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--paper-2);
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--grid-line);
+    font-size:14.5px;
+  }
+  table.summary th{
+    background:var(--ink);
+    color:#fff;
+    text-align:left;
+    padding:12px 14px;
+    font-weight:600;
+  }
+  table.summary td{
+    padding:12px 14px;
+    border-top:1px solid var(--grid-line);
+  }
+  table.summary tr:nth-child(2) td:first-child{color:var(--exacto); font-weight:700;}
+  table.summary tr:nth-child(3) td:first-child{color:var(--puro); font-weight:700;}
+  table.summary tr:nth-child(4) td:first-child{color:var(--mixto); font-weight:700;}
+
+  /* ---------- PRACTICE ---------- */
+  .practice-block{
+    background:var(--paper-2);
+    border:1px solid var(--grid-line);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:26px;
+  }
+  .practice-block h3{
+    font-family:var(--serif);
+    font-size:20px;
+    margin-top:0;
+  }
+  .practice-block p.desc{color:var(--ink-soft); font-size:14.5px; margin-top:-4px;}
+
+  .field-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    margin:18px 0;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .field label{font-size:12.5px; color:var(--ink-soft); font-family:var(--mono);}
+  .field input{
+    font-family:var(--mono);
+    font-size:18px;
+    width:110px;
+    padding:9px 10px;
+    border:1.5px solid var(--grid-line);
+    border-radius:8px;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .field input:focus-visible{outline:3px solid var(--gold); outline-offset:1px;}
+  .field.entera input{width:70px;}
+
+  button{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:14.5px;
+    padding:10px 18px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+    background:var(--ink);
+    color:#fff;
+    transition:transform .12s ease, background .12s ease;
+  }
+  button:hover{background:#000;}
+  button:active{transform:scale(.97);}
+  button:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  button.secondary{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid var(--grid-line);
+  }
+  button.secondary:hover{background:var(--paper);}
+
+  .result-box{
+    margin-top:18px;
+    border-radius:10px;
+    padding:16px 18px;
+    background:var(--paper);
+    border:1.5px dashed var(--grid-line);
+    font-size:14.5px;
+    display:none;
+  }
+  .result-box.show{display:block;}
+  .result-box .frac-final{
+    font-family:var(--mono);
+    font-size:22px;
+    font-weight:700;
+    color:var(--exacto);
+  }
+  .result-box .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:2px 8px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+  .tag.exacto{background:var(--exacto-bg); color:var(--exacto);}
+  .tag.periodico_puro{background:var(--puro-bg); color:var(--puro);}
+  .tag.periodico_mixto{background:var(--mixto-bg); color:var(--mixto);}
+  .steps{margin:10px 0 0; padding-left:18px;}
+  .steps li{margin-bottom:4px;}
+
+  /* exercise generator */
+  .decimal-display{
+    font-family:var(--mono);
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    padding:20px;
+    background:var(--ink);
+    color:#fff;
+    border-radius:10px;
+    margin:14px 0;
+  }
+  .type-buttons{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .type-buttons button{background:var(--paper); color:var(--ink); border:1.5px solid var(--grid-line);}
+  .type-buttons button.active{background:var(--ink); color:#fff;}
+
+  .answer-row{display:flex; align-items:center; gap:10px; justify-content:center; margin:16px 0;}
+  .answer-row input{
+    width:70px; text-align:center;
+    font-family:var(--mono); font-size:20px;
+    padding:8px; border-radius:8px; border:1.5px solid var(--grid-line);
+  }
+  .answer-row .over{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+  }
+  .answer-row .line{width:70px; height:3px; background:var(--ink); border-radius:2px;}
+
+  .feedback{
+    text-align:center;
+    font-weight:700;
+    margin-top:12px;
+    min-height:24px;
+  }
+  .feedback.ok{color:var(--exacto);}
+  .feedback.bad{color:var(--puro);}
+
+  .action-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+
+  /* quiz */
+  .score{
+    font-family:var(--mono);
+    font-size:14px;
+    text-align:right;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .quiz-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:14px;
+  }
+  .quiz-card{
+    border:1.5px solid var(--grid-line);
+    border-radius:10px;
+    padding:16px;
+    background:var(--paper);
+    text-align:center;
+  }
+  .quiz-card .qdec{
+    font-family:var(--mono);
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .quiz-card .qbtns{display:flex; flex-direction:column; gap:6px;}
+  .quiz-card .qbtns button{
+    background:#fff;
+    color:var(--ink);
+    border:1.5px solid var(--grid-line);
+    font-size:13px;
+    padding:8px 10px;
+  }
+  .quiz-card .qbtns button:hover{background:var(--paper);}
+  .quiz-card.answered .qbtns button{pointer-events:none; opacity:.55;}
+  .quiz-card.answered .qbtns button.correct{background:var(--exacto); color:#fff; opacity:1; border-color:var(--exacto);}
+  .quiz-card.answered .qbtns button.wrong{background:var(--puro); color:#fff; opacity:1; border-color:var(--puro);}
+  .quiz-card .hint{font-size:12.5px; color:var(--ink-soft); margin-top:8px; min-height:16px;}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    padding:40px 20px 60px;
+  }
+
+  @media (max-width:600px){
+    .hero{padding:40px 16px 28px;}
+    .card, .practice-block{padding:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" style="padding-top:18px;">
+  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;background:var(--paper-2);border:1px solid var(--grid-line);border-radius:999px;padding:6px 14px;">← Review Website Math´s Cemga</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow">Matemáticas · Grado 7° · Repaso</span>
+  <div class="fraction-title">
+    <span class="num">Fracciones</span>
+    <span class="bar"></span>
+    <span class="den">Generatrices</span>
+  </div>
+  <p class="sub">Guía de estudio para reconocer decimales exactos, periódicos puros y periódicos mixtos, y convertirlos en la fracción que los generó.</p>
+</header>
+
+<main class="wrap">
+
+  <div class="callout">
+    📘 <strong>¿Qué es una fracción generatriz?</strong> Es la fracción que, al dividir el numerador entre el denominador, produce exactamente un número decimal dado. Todo número decimal (exacto o periódico) proviene de una fracción.
+  </div>
+
+  <!-- ================= 1. EXACTO ================= -->
+  <h2 class="section-title"><span class="n">1</span> Decimal exacto</h2>
+  <p class="section-lead">Tiene una cantidad <strong>finita</strong> de cifras después de la coma.</p>
+
+  <div class="card exacto">
+    <h3>Ejemplos: 2,46 — 1,2345 — 3,25</h3>
+
+    <svg class="diagram" viewBox="0 0 380 110" role="img" aria-label="Diagrama del número 3,25 mostrando cifras finitas">
+      <rect x="4" y="4" width="372" height="102" rx="12" fill="#E6F5F2" stroke="#1B998B" stroke-width="1.5"/>
+      <text x="40" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B2430">3</text>
+      <text x="66" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B2430">,</text>
+      <text x="86" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B998B">2</text>
+      <text x="112" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B998B">5</text>
+      <line x1="86" y1="80" x2="140" y2="80" stroke="#1B998B" stroke-width="3" stroke-linecap="round"/>
+      <text x="86" y="98" font-size="11" fill="#1B998B" font-family="sans-serif">2 cifras — y ya termina</text>
+      <path d="M170 55 L 230 55" stroke="#1B2430" stroke-width="2" marker-end="url(#arrEx)"/>
+      <defs><marker id="arrEx" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1B2430"/></marker></defs>
+      <text x="245" y="50" font-family="ui-monospace,monospace" font-size="20" fill="#1B2430">325</text>
+      <line x1="245" y1="58" x2="335" y2="58" stroke="#1B2430" stroke-width="2"/>
+      <text x="245" y="80" font-family="ui-monospace,monospace" font-size="20" fill="#1B2430">100</text>
+      <text x="340" y="70" font-family="ui-monospace,monospace" font-size="16" fill="#1B998B">= 13/4</text>
+    </svg>
+
+    <div class="rule-box">
+      <strong>Regla:</strong>
+      <ul>
+        <li>Numerador: el número <strong>sin la coma</strong>.</li>
+        <li>Denominador: un <strong>1 seguido de tantos ceros</strong> como cifras decimales tenga.</li>
+        <li>Se simplifica al final.</li>
+      </ul>
+    </div>
+
+    <div class="example">3,25 → 2 cifras decimales → numerador 325, denominador 100 → 325/100 = <strong>13/4</strong></div>
+  </div>
+
+  <!-- ================= 2. PERIODICO PURO ================= -->
+  <h2 class="section-title"><span class="n">2</span> Decimal periódico puro</h2>
+  <p class="section-lead">Justo después de la coma, un grupo de cifras (el <strong>período</strong>) se repite indefinidamente, sin ninguna cifra suelta antes.</p>
+
+  <div class="card puro">
+    <h3>Ejemplo: 2,121212... (período 12)</h3>
+
+    <svg class="diagram" viewBox="0 0 380 110" role="img" aria-label="Diagrama del número 2,1212... con período que se repite">
+      <rect x="4" y="4" width="372" height="102" rx="12" fill="#FBEAEA" stroke="#D64550" stroke-width="1.5"/>
+      <text x="40" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B2430">2</text>
+      <text x="66" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#1B2430">,</text>
+      <text x="86" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#D64550">1</text>
+      <text x="112" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#D64550">2</text>
+      <text x="138" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#D64550" opacity="0.55">1</text>
+      <text x="164" y="66" font-family="ui-monospace,monospace" font-size="34" font-weight="700" fill="#D64550" opacity="0.55">2</text>
+      <text x="188" y="66" font-family="ui-monospace,monospace" font-size="26" fill="#D64550" opacity="0.4">...</text>
+      <path d="M86 30 C 100 8, 128 8, 140 30" fill="none" stroke="#D64550" stroke-width="2.5" marker-end="url(#arrLoop)"/>
+      <defs><marker id="arrLoop" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#D64550"/></marker></defs>
+      <text x="80" y="18" font-size="11" fill="#D64550" font-family="sans-serif">se repite para siempre</text>
+    </svg>
+
+    <div class="rule-box">
+      <strong>Regla:</strong>
+      <ul>
+        <li>Numerador: el número completo sin coma (un solo período) <strong>menos</strong> la parte entera.</li>
+        <li>Denominador: tantos <strong>nueves (9)</strong> como cifras tenga el período.</li>
+        <li>Se simplifica al final.</li>
+      </ul>
+    </div>
+
+    <div class="example">2,1212... → numerador 212 − 2 = 210, denominador 99 → 210/99 = <strong>70/33</strong></div>
+  </div>
+
+  <!-- ================= 3. PERIODICO MIXTO ================= -->
+  <h2 class="section-title"><span class="n">3</span> Decimal periódico mixto</h2>
+  <p class="section-lead">Después de la coma hay primero cifras que <strong>no</strong> se repiten (el <strong>anteperíodo</strong>) y luego cifras que <strong>sí</strong> se repiten (el <strong>período</strong>).</p>
+
+  <div class="card mixto">
+    <h3>Ejemplo: 5,061212... (anteperíodo 06, período 12)</h3>
+
+    <svg class="diagram" viewBox="0 0 380 110" role="img" aria-label="Diagrama del número 5,061212... con anteperíodo y período">
+      <rect x="4" y="4" width="372" height="102" rx="12" fill="#EFEBFC" stroke="#6C5CE7" stroke-width="1.5"/>
+      <text x="30" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#1B2430">5</text>
+      <text x="54" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#1B2430">,</text>
+      <text x="72" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#4B5563">0</text>
+      <text x="94" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#4B5563">6</text>
+      <text x="116" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#6C5CE7">1</text>
+      <text x="138" y="66" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#6C5CE7">2</text>
+      <text x="158" y="66" font-family="ui-monospace,monospace" font-size="24" fill="#6C5CE7" opacity="0.4">...</text>
+      <path d="M116 30 C 128 8, 148 8, 158 30" fill="none" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arrLoop2)"/>
+      <defs><marker id="arrLoop2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#6C5CE7"/></marker></defs>
+      <text x="66" y="90" font-size="10.5" fill="#4B5563" font-family="sans-serif">anteperíodo</text>
+      <text x="114" y="18" font-size="10.5" fill="#6C5CE7" font-family="sans-serif">período</text>
+    </svg>
+
+    <div class="rule-box">
+      <strong>Regla:</strong>
+      <ul>
+        <li>Numerador: el número completo sin coma (un solo período) <strong>menos</strong> todas las cifras anteriores al período (entera + anteperíodo).</li>
+        <li>Denominador: tantos <strong>nueves</strong> como cifras tenga el período, seguidos de tantos <strong>ceros</strong> como cifras tenga el anteperíodo.</li>
+        <li>Se simplifica al final.</li>
+      </ul>
+    </div>
+
+    <div class="example">5,061212... → numerador 50612 − 506 = 50106, denominador 9900 → <strong>50106/9900</strong> (se puede seguir simplificando)</div>
+  </div>
+
+  <!-- ================= RESUMEN ================= -->
+  <h2 class="section-title">Resumen rápido</h2>
+  <table class="summary">
+    <tr><th>Tipo</th><th>¿Cómo se ve?</th><th>Numerador</th><th>Denominador</th></tr>
+    <tr><td>Exacto</td><td>3,25</td><td>Número sin coma</td><td>1 con ceros (según decimales)</td></tr>
+    <tr><td>Periódico puro</td><td>2,1212...</td><td>Número sin coma − parte entera</td><td>9 (según cifras del período)</td></tr>
+    <tr><td>Periódico mixto</td><td>5,061212...</td><td>Número sin coma − (entera+anteperíodo)</td><td>9 (período) seguido de 0 (anteperíodo)</td></tr>
+  </table>
+
+  <div class="callout tip">
+    🎯 <strong>Para practicar:</strong> identifica primero qué tipo de decimal es (mira si tiene fin, o qué se repite y desde dónde), aplica la regla correspondiente y no olvides simplificar la fracción al final.
+  </div>
+
+  <!-- ================= PRACTICA ================= -->
+  <h2 class="section-title" id="practica">✏️ A practicar</h2>
+  <p class="section-lead">Tres formas de poner a prueba lo que aprendiste.</p>
+
+  <!-- TOOL: convierte tu decimal -->
+  <div class="practice-block">
+    <h3>1. Convierte tu propio decimal</h3>
+    <p class="desc">Escribe la parte entera, el anteperíodo (si no hay, déjalo vacío) y el período (si no hay, déjalo vacío). La herramienta identifica el tipo y calcula la fracción generatriz paso a paso.</p>
+
+    <div class="field-row">
+      <div class="field entera">
+        <label for="in-entera">Parte entera</label>
+        <input id="in-entera" type="text" inputmode="numeric" value="5" maxlength="6">
+      </div>
+      <div class="field">
+        <label for="in-ante">Anteperíodo</label>
+        <input id="in-ante" type="text" inputmode="numeric" value="06" maxlength="6">
+      </div>
+      <div class="field">
+        <label for="in-periodo">Período</label>
+        <input id="in-periodo" type="text" inputmode="numeric" value="12" maxlength="6">
+      </div>
+      <button id="btn-convertir">Convertir</button>
+    </div>
+
+    <div class="result-box" id="tool-result"></div>
+  </div>
+
+  <!-- EXERCISE GENERATOR -->
+  <div class="practice-block">
+    <h3>2. Resuelve el ejercicio</h3>
+    <p class="desc">Elige el tipo de decimal (o deja que sea aleatorio), calcula la fracción generatriz <strong>ya simplificada</strong> y comprueba tu respuesta.</p>
+
+    <div class="type-buttons" id="type-buttons">
+      <button data-type="aleatorio" class="active">Aleatorio</button>
+      <button data-type="exacto">Exacto</button>
+      <button data-type="periodico_puro">Periódico puro</button>
+      <button data-type="periodico_mixto">Periódico mixto</button>
+    </div>
+
+    <div class="decimal-display" id="exercise-decimal">—</div>
+
+    <div class="answer-row">
+      <div class="over">
+        <input type="text" id="ans-num" inputmode="numeric" aria-label="Numerador">
+        <div class="line"></div>
+        <input type="text" id="ans-den" inputmode="numeric" aria-label="Denominador">
+      </div>
+      <button id="btn-check">Comprobar</button>
+    </div>
+
+    <div class="feedback" id="exercise-feedback"></div>
+    <div class="result-box" id="exercise-solution"></div>
+
+    <div class="action-row">
+      <button class="secondary" id="btn-solution">Ver solución paso a paso</button>
+      <button id="btn-new">Nuevo ejercicio</button>
+    </div>
+  </div>
+
+  <!-- CLASSIFICATION QUIZ -->
+  <div class="practice-block">
+    <h3>3. ¿Qué tipo de decimal es?</h3>
+    <p class="desc">Observa cada número y selecciona su tipo según sus características.</p>
+    <div class="score" id="quiz-score">Aciertos: 0 / 0</div>
+    <div class="quiz-grid" id="quiz-grid"></div>
+    <div class="action-row">
+      <button class="secondary" id="btn-quiz-reset">Reiniciar quiz</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Guía de estudio · Fracciones Generatrices · Grado 7° · Basada en el repaso de clase
+</footer>
+
+<script>
+(function(){
+
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b; b=a%b; a=t;} return a||1;}
+
+  function overlineHTML(entera, ante, periodo){
+    var h = entera + ',' + ante;
+    if(periodo){
+      h += '<span class="periodo">' + periodo + '</span>' + periodo.slice(0,1) + '..';
+    }
+    return h;
+  }
+
+  function computeGeneratriz(entera, ante, periodo){
+    entera = (entera || '0').replace(/\D/g,'') || '0';
+    ante = (ante || '').replace(/\D/g,'');
+    periodo = (periodo || '').replace(/\D/g,'');
+    var m = ante.length, n = periodo.length;
+    var numerator, denominator, tipo, steps = [];
+
+    if(n === 0){
+      tipo = 'exacto';
+      var full = entera + ante;
+      numerator = parseInt(full || '0', 10);
+      denominator = Math.pow(10, m);
+      steps.push('Es un decimal <strong>exacto</strong> (tiene ' + m + ' cifra(s) decimal(es) y no se repite nada).');
+      steps.push('Numerador = número sin coma = <strong>' + numerator + '</strong>.');
+      steps.push('Denominador = 1 seguido de ' + m + ' cero(s) = <strong>' + denominator + '</strong>.');
+    } else if(m === 0){
+      tipo = 'periodico_puro';
+      var withPeriod = parseInt(entera + periodo, 10);
+      var onlyEntera = parseInt(entera, 10);
+      numerator = withPeriod - onlyEntera;
+      denominator = parseInt('9'.repeat(n), 10);
+      steps.push('Es un decimal <strong>periódico puro</strong> (el período empieza justo después de la coma).');
+      steps.push('Numerador = ' + withPeriod + ' − ' + onlyEntera + ' = <strong>' + numerator + '</strong>.');
+      steps.push('Denominador = ' + n + ' nueve(s) = <strong>' + denominator + '</strong>.');
+    } else {
+      tipo = 'periodico_mixto';
+      var withAll = parseInt(entera + ante + periodo, 10);
+      var withAnte = parseInt(entera + ante, 10);
+      numerator = withAll - withAnte;
+      denominator = parseInt('9'.repeat(n) + '0'.repeat(m), 10);
+      steps.push('Es un decimal <strong>periódico mixto</strong> (hay anteperíodo antes del período).');
+      steps.push('Numerador = ' + withAll + ' − ' + withAnte + ' = <strong>' + numerator + '</strong>.');
+      steps.push('Denominador = ' + n + ' nueve(s) + ' + m + ' cero(s) = <strong>' + denominator + '</strong>.');
+    }
+
+    var g = gcd(numerator, denominator);
+    var simpNum = numerator / g;
+    var simpDen = denominator / g;
+    steps.push('Fracción: ' + numerator + '/' + denominator + (g>1 ? ' → simplificando entre ' + g + ' → <strong>' + simpNum + '/' + simpDen + '</strong>.' : ' (ya está en su forma más simple).'));
+
+    return {tipo:tipo, numerator:numerator, denominator:denominator, simpNum:simpNum, simpDen:simpDen, steps:steps};
+  }
+
+  var tipoNombre = {
+    exacto:'Decimal exacto',
+    periodico_puro:'Periódico puro',
+    periodico_mixto:'Periódico mixto'
+  };
+
+  // ---------- TOOL ----------
+  document.getElementById('btn-convertir').addEventListener('click', function(){
+    var entera = document.getElementById('in-entera').value;
+    var ante = document.getElementById('in-ante').value;
+    var periodo = document.getElementById('in-periodo').value;
+
+    if(!periodo && !ante){
+      var box = document.getElementById('tool-result');
+      box.className = 'result-box show';
+      box.innerHTML = 'Escribe al menos una cifra decimal (anteperíodo o período) para convertir.';
+      return;
+    }
+
+    var r = computeGeneratriz(entera, ante, periodo);
+    var box = document.getElementById('tool-result');
+    box.className = 'result-box show';
+    box.innerHTML =
+      '<span class="tag ' + r.tipo + '">' + tipoNombre[r.tipo] + '</span><br>' +
+      'Número: <strong>' + overlineHTML(entera||'0', ante, periodo) + '</strong>' +
+      '<ol class="steps"><li>' + r.steps.join('</li><li>') + '</li></ol>' +
+      'Fracción generatriz: <span class="frac-final">' + r.simpNum + '/' + r.simpDen + '</span>';
+  });
+
+  // ---------- EXERCISE GENERATOR ----------
+  var currentExercise = null;
+  var selectedType = 'aleatorio';
+
+  function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  function randDigits(len){
+    var s = '';
+    for(var i=0;i<len;i++){ s += randInt(0,9); }
+    return s;
+  }
+
+  function generateExercise(type){
+    if(type === 'aleatorio'){
+      var types = ['exacto','periodico_puro','periodico_mixto'];
+      type = types[randInt(0,2)];
+    }
+    var entera = String(randInt(0,9));
+    var ante = '', periodo = '';
+
+    if(type === 'exacto'){
+      ante = randDigits(randInt(1,3));
+    } else if(type === 'periodico_puro'){
+      periodo = randDigits(randInt(1,2));
+      if(periodo === '0'.repeat(periodo.length) || periodo === '9'.repeat(periodo.length)){
+        periodo = String(randInt(1,8));
+      }
+    } else {
+      ante = randDigits(randInt(1,2));
+      periodo = randDigits(randInt(1,2));
+      if(periodo === '0'.repeat(periodo.length) || periodo === '9'.repeat(periodo.length)){
+        periodo = String(randInt(1,8));
+      }
+    }
+
+    var result = computeGeneratriz(entera, ante, periodo);
+    return {entera:entera, ante:ante, periodo:periodo, result:result};
+  }
+
+  function renderExercise(){
+    document.getElementById('exercise-decimal').innerHTML = overlineHTML(currentExercise.entera, currentExercise.ante, currentExercise.periodo);
+    document.getElementById('ans-num').value = '';
+    document.getElementById('ans-den').value = '';
+    document.getElementById('exercise-feedback').textContent = '';
+    document.getElementById('exercise-feedback').className = 'feedback';
+    var sol = document.getElementById('exercise-solution');
+    sol.className = 'result-box';
+    sol.innerHTML = '';
+  }
+
+  function newExercise(){
+    currentExercise = generateExercise(selectedType);
+    renderExercise();
+  }
+
+  document.getElementById('type-buttons').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    document.querySelectorAll('#type-buttons button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    selectedType = btn.getAttribute('data-type');
+    newExercise();
+  });
+
+  document.getElementById('btn-new').addEventListener('click', newExercise);
+
+  document.getElementById('btn-check').addEventListener('click', function(){
+    var num = parseInt(document.getElementById('ans-num').value, 10);
+    var den = parseInt(document.getElementById('ans-den').value, 10);
+    var fb = document.getElementById('exercise-feedback');
+
+    if(isNaN(num) || isNaN(den) || den === 0){
+      fb.textContent = 'Escribe numerador y denominador válidos.';
+      fb.className = 'feedback bad';
+      return;
+    }
+
+    var r = currentExercise.result;
+    var equivalent = (num * r.denominator === r.numerator * den);
+
+    if(!equivalent){
+      fb.textContent = '❌ Todavía no. Revisa la regla del tipo de decimal y vuelve a intentar.';
+      fb.className = 'feedback bad';
+    } else {
+      var g = gcd(num, den);
+      var isSimplified = (g === 1);
+      if(isSimplified){
+        fb.textContent = '✅ ¡Correcto! ' + num + '/' + den + ' es la fracción generatriz simplificada.';
+        fb.className = 'feedback ok';
+      } else {
+        fb.textContent = '✅ Es equivalente, ¡pero aún puedes simplificar! Prueba dividiendo entre ' + g + '.';
+        fb.className = 'feedback ok';
+      }
+    }
+  });
+
+  document.getElementById('btn-solution').addEventListener('click', function(){
+    var r = currentExercise.result;
+    var sol = document.getElementById('exercise-solution');
+    sol.className = 'result-box show';
+    sol.innerHTML =
+      '<span class="tag ' + r.tipo + '">' + tipoNombre[r.tipo] + '</span>' +
+      '<ol class="steps"><li>' + r.steps.join('</li><li>') + '</li></ol>' +
+      'Fracción generatriz: <span class="frac-final">' + r.simpNum + '/' + r.simpDen + '</span>';
+  });
+
+  newExercise();
+
+  // ---------- CLASSIFICATION QUIZ ----------
+  var quizBank = [
+    {entera:'4', ante:'5', periodo:'', tipo:'exacto'},
+    {entera:'0', ante:'', periodo:'3', tipo:'periodico_puro'},
+    {entera:'1', ante:'', periodo:'27', tipo:'periodico_puro'},
+    {entera:'3', ante:'1416', periodo:'', tipo:'exacto'},
+    {entera:'2', ante:'0', periodo:'18', tipo:'periodico_mixto'},
+    {entera:'5', ante:'06', periodo:'12', tipo:'periodico_mixto'},
+    {entera:'0', ante:'75', periodo:'', tipo:'exacto'},
+    {entera:'1', ante:'2', periodo:'6', tipo:'periodico_mixto'},
+    {entera:'7', ante:'', periodo:'45', tipo:'periodico_puro'}
+  ];
+
+  var quizHints = {
+    exacto: 'Tiene un número finito de cifras: en algún momento termina.',
+    periodico_puro: 'El grupo que se repite empieza justo después de la coma.',
+    periodico_mixto: 'Hay cifras que no se repiten (anteperíodo) antes del grupo que sí se repite.'
+  };
+
+  var score = {correct:0, total:0};
+
+  function updateScore(){
+    document.getElementById('quiz-score').textContent = 'Aciertos: ' + score.correct + ' / ' + score.total;
+  }
+
+  function buildQuiz(){
+    score = {correct:0, total:0};
+    updateScore();
+    var grid = document.getElementById('quiz-grid');
+    grid.innerHTML = '';
+
+    quizBank.forEach(function(item, idx){
+      var card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.innerHTML =
+        '<div class="qdec">' + overlineHTML(item.entera, item.ante, item.periodo) + '</div>' +
+        '<div class="qbtns">' +
+          '<button data-type="exacto">Exacto</button>' +
+          '<button data-type="periodico_puro">Periódico puro</button>' +
+          '<button data-type="periodico_mixto">Periódico mixto</button>' +
+        '</div>' +
+        '<div class="hint"></div>';
+
+      var btns = card.querySelectorAll('.qbtns button');
+      btns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(card.classList.contains('answered')) return;
+          card.classList.add('answered');
+          score.total++;
+          var chosen = btn.getAttribute('data-type');
+          var hintEl = card.querySelector('.hint');
+          if(chosen === item.tipo){
+            btn.classList.add('correct');
+            score.correct++;
+            hintEl.textContent = '¡Correcto! ' + quizHints[item.tipo];
+          } else {
+            btn.classList.add('wrong');
+            card.querySelector('[data-type="' + item.tipo + '"]').classList.add('correct');
+            hintEl.textContent = 'Era ' + tipoNombre[item.tipo].toLowerCase() + ': ' + quizHints[item.tipo];
+          }
+          updateScore();
+        });
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('btn-quiz-reset').addEventListener('click', buildQuiz);
+  buildQuiz();
+
+})();
+</script>
+
+</body>
+</html>

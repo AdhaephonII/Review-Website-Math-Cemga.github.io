@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Website Math´s Cemga</title>
+<style>
+  :root{
+    --bg:#10142A;
+    --bg-2:#161B37;
+    --panel:#1B2140;
+    --grid-line:rgba(255,255,255,0.055);
+    --ink:#F2F3F8;
+    --ink-soft:#A7ACC8;
+    --gold:#F2B705;
+
+    --c6-a:#FF6B35;
+    --c6-b:#2D3142;
+    --c7-a:#1B998B;
+    --c7-b:#D64550;
+    --c8-a:#D98B3F;
+    --c8-b:#5C3A5C;
+    --c9-a:#4C5FD5;
+    --c9-b:#2FA88B;
+
+    --serif: Georgia, 'Times New Roman', ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/38px 38px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/38px 38px,
+      radial-gradient(ellipse at 50% -10%, #232a55 0%, var(--bg) 55%);
+    min-height:100vh;
+    line-height:1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px;}
+
+  /* ---------- HEADER ---------- */
+  header.top{
+    padding:20px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold);
+  }
+  .badge-count{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px;
+    padding:5px 12px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    padding:56px 22px 20px;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(32px,6vw,56px);
+    margin:0;
+    line-height:1.1;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p{
+    max-width:560px;
+    margin:18px auto 0;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  /* ---------- GRID OF COURSES ---------- */
+  .courses{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+    padding:36px 0 70px;
+  }
+  @media (max-width:720px){ .courses{grid-template-columns:1fr;} }
+
+  .course-card{
+    position:relative;
+    background:var(--panel);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:26px 26px 22px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:280px;
+  }
+  .course-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:5px;
+    background:linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  }
+  .course-card.c6{ --grad-a:var(--c6-a); --grad-b:var(--c6-b); }
+  .course-card.c7{ --grad-a:var(--c7-a); --grad-b:var(--c7-b); }
+  .course-card.c8{ --grad-a:var(--c8-a); --grad-b:var(--c8-b); }
+  .course-card.c9{ --grad-a:var(--c9-a); --grad-b:var(--c9-b); }
+
+  .course-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .course-grade{
+    font-family:var(--serif);
+    font-size:42px;
+    font-weight:700;
+    color:var(--grad-a);
+    line-height:1;
+  }
+  .course-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px;
+    padding:4px 10px;
+    white-space:nowrap;
+    margin-top:4px;
+  }
+  .course-title{
+    font-family:var(--serif);
+    font-size:21px;
+    font-weight:700;
+    margin:2px 0 6px;
+  }
+  .course-desc{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin-bottom:16px;
+  }
+
+  .lesson-list{
+    list-style:none;
+    margin:0 0 18px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+  }
+  .lesson-list li a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    text-decoration:none;
+    color:var(--ink);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:14px;
+    transition:background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .lesson-list li a:hover{
+    background:rgba(255,255,255,0.09);
+    border-color:var(--grad-a);
+    transform:translateX(2px);
+  }
+  .lesson-list li a .arrow{
+    color:var(--grad-a);
+    font-family:var(--mono);
+    flex:0 0 auto;
+  }
+  .lesson-list li a .ltxt{display:flex; flex-direction:column; gap:2px;}
+  .lesson-list li a .ltxt .lname{font-weight:600;}
+  .lesson-list li a .ltxt .ltype{font-size:11.5px; color:var(--ink-soft);}
+
+  .course-footer{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed rgba(255,255,255,0.12);
+    padding-top:12px;
+  }
+
+  /* ---------- ROADMAP NOTE ---------- */
+  .roadmap{
+    background:var(--panel);
+    border:1px dashed rgba(255,255,255,0.16);
+    border-radius:16px;
+    padding:22px 24px;
+    margin-bottom:60px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .roadmap strong{color:var(--ink);}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    padding:20px 20px 50px;
+    font-family:var(--mono);
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="dot"></span> CEMGA · REVIEW WEBSITE MATH´S</div>
+  <div class="badge-count">4 cursos · 4 guías activas</div>
+</header>
+
+<div class="hero">
+  <span class="eyebrow">Portal de repaso · Matemáticas</span>
+  <h1>Review Website <em>Math´s</em> Cemga</h1>
+  <p>Un solo lugar donde se van alojando las guías y actualizaciones de repaso de matemáticas, organizadas por grado. Elige un curso para ver sus contenidos.</p>
+</div>
+
+<div class="wrap">
+  <div class="courses">
+
+    <!-- GRADO 6 -->
+    <div class="course-card c6">
+      <div class="course-head">
+        <span class="course-grade">6°</span>
+        <span class="course-tag">Números enteros</span>
+      </div>
+      <div class="course-title">Grado sexto</div>
+      <p class="course-desc">Valor absoluto, ley de signos y operaciones con números enteros.</p>
+      <ul class="lesson-list">
+        <li><a href="grado-6/index.html">
+          <span class="ltxt"><span class="lname">Expedición Entera</span><span class="ltype">Guía interactiva · valor absoluto y ley de signos</span></span>
+          <span class="arrow">→</span>
+        </a></li>
+      </ul>
+      <div class="course-footer"><span>1 guía</span><span>Actualizado</span></div>
+    </div>
+
+    <!-- GRADO 7 -->
+    <div class="course-card c7">
+      <div class="course-head">
+        <span class="course-grade">7°</span>
+        <span class="course-tag">Racionales</span>
+      </div>
+      <div class="course-title">Grado séptimo</div>
+      <p class="course-desc">Decimales exactos y periódicos, y su conversión a fracción generatriz.</p>
+      <ul class="lesson-list">
+        <li><a href="grado-7/index.html">
+          <span class="ltxt"><span class="lname">Fracciones Generatrices</span><span class="ltype">Guía interactiva · exacto, periódico puro y mixto</span></span>
+          <span class="arrow">→</span>
+        </a></li>
+      </ul>
+      <div class="course-footer"><span>1 guía</span><span>Actualizado</span></div>
+    </div>
+
+    <!-- GRADO 8 -->
+    <div class="course-card c8">
+      <div class="course-head">
+        <span class="course-grade">8°</span>
+        <span class="course-tag">Álgebra</span>
+      </div>
+      <div class="course-title">Grado octavo</div>
+      <p class="course-desc">Suma, resta, multiplicación y división de polinomios: división sintética y teorema del residuo.</p>
+      <ul class="lesson-list">
+        <li><a href="grado-8/index.html">
+          <span class="ltxt"><span class="lname">Taller de Polinomios</span><span class="ltype">Guía interactiva · operaciones y división sintética</span></span>
+          <span class="arrow">→</span>
+        </a></li>
+      </ul>
+      <div class="course-footer"><span>1 guía</span><span>Nuevo</span></div>
+    </div>
+
+    <!-- GRADO 9 -->
+    <div class="course-card c9">
+      <div class="course-head">
+        <span class="course-grade">9°</span>
+        <span class="course-tag">Sistemas 2×2</span>
+      </div>
+      <div class="course-title">Grado noveno</div>
+      <p class="course-desc">Sistemas de ecuaciones 2×2 por sustitución, igualación, eliminación y determinantes.</p>
+      <ul class="lesson-list">
+        <li><a href="grado-9/index.html">
+          <span class="ltxt"><span class="lname">Sistemas de Ecuaciones</span><span class="ltype">Guía interactiva · 4 métodos de solución</span></span>
+          <span class="arrow">→</span>
+        </a></li>
+      </ul>
+      <div class="course-footer"><span>1 guía</span><span>Nuevo</span></div>
+    </div>
+
+  </div>
+
+  <div class="roadmap">
+    🗂️ <strong>Cómo funciona este portal:</strong> cada curso irá acumulando nuevas guías con el tiempo. Cuando se agregue una actualización, aparecerá como un nuevo elemento dentro de la lista de su grado correspondiente, sin perder las guías anteriores.
+  </div>
+</div>
+
+<footer>Review Website Math´s Cemga · Portal de guías de repaso por grado</footer>
+
+</body>
+</html>

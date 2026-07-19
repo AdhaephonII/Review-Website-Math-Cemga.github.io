@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller de Polinomios — Guía de estudio 8°</title>
+<style>
+  :root{
+    --paper:#FAF7F1;
+    --paper-2:#ffffff;
+    --grid-line:#E7DFD1;
+    --ink:#241C15;
+    --ink-soft:#6B5F4F;
+    --amber:#C97A2B;
+    --amber-bg:#FBEEDD;
+    --plum:#6B3F63;
+    --plum-bg:#F1E6EF;
+    --slate:#3A5A6B;
+    --slate-bg:#E4EEF1;
+    --gold:#E0A93B;
+    --radius:14px;
+    --serif: Georgia, 'Times New Roman', ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/34px 100%,
+      var(--paper);
+    line-height:1.55;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px;}
+
+  .backlink{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono); font-weight:600; font-size:12.5px;
+    letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink-soft); text-decoration:none;
+    background:var(--paper-2); border:1px solid var(--grid-line);
+    border-radius:999px; padding:6px 14px; margin-top:18px;
+  }
+
+  .hero{padding:36px 22px 40px; text-align:center;}
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:13px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);
+    background:var(--paper-2); border:1px solid var(--grid-line);
+    border-radius:999px; padding:5px 14px; margin-bottom:22px;
+  }
+  .title-block{display:inline-block; font-family:var(--serif); font-weight:700;}
+  .title-block .num{
+    display:block; font-size:clamp(34px,7vw,60px); padding-bottom:6px;
+  }
+  .title-block .bar{height:5px; background:var(--ink); border-radius:3px; margin:0 auto 10px; width:100%;}
+  .title-block .den{display:block; font-size:clamp(18px,4vw,28px); color:var(--amber);}
+  .hero p.sub{max-width:560px; margin:22px auto 0; color:var(--ink-soft); font-size:16px;}
+
+  .callout{
+    background:var(--paper-2); border:1px solid var(--grid-line); border-left:6px solid var(--gold);
+    border-radius:var(--radius); padding:18px 22px; margin:26px 0; font-size:15.5px;
+  }
+  .callout.tip{border-left-color:var(--amber);}
+
+  h2.section-title{
+    font-family:var(--serif); font-size:26px; margin:56px 0 6px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2.section-title .n{
+    font-family:var(--mono); font-size:15px; color:#fff; background:var(--ink);
+    border-radius:6px; padding:2px 8px;
+  }
+  p.section-lead{color:var(--ink-soft); margin-top:2px; margin-bottom:22px;}
+
+  .card{
+    background:var(--paper-2); border:1px solid var(--grid-line); border-radius:var(--radius);
+    padding:26px; margin-bottom:20px;
+  }
+  .card.amber{border-top:5px solid var(--amber);}
+  .card.plum{border-top:5px solid var(--plum);}
+  .card.slate{border-top:5px solid var(--slate);}
+  .card h3{font-family:var(--serif); font-size:21px; margin:0 0 8px;}
+  .card.amber h3{color:var(--amber);}
+  .card.plum h3{color:var(--plum);}
+  .card.slate h3{color:var(--slate);}
+
+  .diagram{width:100%; max-width:440px; display:block; margin:16px auto;}
+
+  .rule-box{border-radius:10px; padding:14px 16px; font-size:14.5px; margin:16px 0;}
+  .rule-box ul{margin:6px 0 0; padding-left:20px;}
+  .amber .rule-box{background:var(--amber-bg);}
+  .plum .rule-box{background:var(--plum-bg);}
+  .slate .rule-box{background:var(--slate-bg);}
+
+  .example{
+    font-family:var(--mono); font-size:14.5px; background:var(--ink); color:var(--paper);
+    border-radius:10px; padding:14px 16px; overflow-x:auto;
+  }
+  .example + .example{margin-top:8px;}
+
+  table.summary{
+    width:100%; border-collapse:collapse; background:var(--paper-2);
+    border-radius:var(--radius); overflow:hidden; border:1px solid var(--grid-line); font-size:14.5px;
+  }
+  table.summary th{background:var(--ink); color:#fff; text-align:left; padding:12px 14px; font-weight:600;}
+  table.summary td{padding:12px 14px; border-top:1px solid var(--grid-line);}
+
+  .practice-block{
+    background:var(--paper-2); border:1px solid var(--grid-line); border-radius:var(--radius);
+    padding:24px; margin-bottom:26px;
+  }
+  .practice-block h3{font-family:var(--serif); font-size:20px; margin-top:0;}
+  .practice-block p.desc{color:var(--ink-soft); font-size:14.5px; margin-top:-4px;}
+
+  button{
+    font-family:var(--sans); font-weight:600; font-size:14.5px; padding:10px 18px;
+    border-radius:9px; border:none; cursor:pointer; background:var(--ink); color:#fff;
+    transition:transform .12s ease, background .12s ease;
+  }
+  button:hover{background:#000;}
+  button:active{transform:scale(.97);}
+  button:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  button.secondary{background:transparent; color:var(--ink); border:1.5px solid var(--grid-line);}
+  button.secondary:hover{background:var(--paper);}
+
+  .type-buttons{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .type-buttons button{background:var(--paper); color:var(--ink); border:1.5px solid var(--grid-line);}
+  .type-buttons button.active{background:var(--ink); color:#fff;}
+
+  .poly-display{
+    font-family:var(--mono); font-size:22px; font-weight:700; text-align:center;
+    padding:20px; background:var(--ink); color:#fff; border-radius:10px; margin:14px 0;
+  }
+  .poly-display .op{color:var(--gold);}
+
+  .answer-row{display:flex; align-items:center; gap:8px; justify-content:center; flex-wrap:wrap; margin:16px 0;}
+  .answer-row .term{display:flex; align-items:center; gap:6px;}
+  .answer-row input{
+    width:64px; text-align:center; font-family:var(--mono); font-size:18px;
+    padding:8px; border-radius:8px; border:1.5px solid var(--grid-line);
+  }
+  .answer-row .lbl{font-family:var(--mono); font-size:13px; color:var(--ink-soft);}
+
+  .feedback{text-align:center; font-weight:700; margin-top:12px; min-height:24px;}
+  .feedback.ok{color:var(--amber);}
+  .feedback.bad{color:var(--plum);}
+
+  .action-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+
+  .result-box{
+    margin-top:18px; border-radius:10px; padding:16px 18px; background:var(--paper);
+    border:1.5px dashed var(--grid-line); font-size:14.5px; display:none;
+  }
+  .result-box.show{display:block;}
+  .result-box .tag{
+    display:inline-block; font-family:var(--mono); font-size:12px; text-transform:uppercase;
+    letter-spacing:.06em; padding:2px 8px; border-radius:6px; margin-bottom:8px;
+  }
+  .steps{margin:10px 0 0; padding-left:18px;}
+  .steps li{margin-bottom:4px;}
+  .frac-final{font-family:var(--mono); font-size:20px; font-weight:700; color:var(--amber);}
+
+  /* Ruffini table */
+  .ruffini-inputs{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin:16px 0;}
+  .ruffini-inputs .field{display:flex; flex-direction:column; gap:6px;}
+  .ruffini-inputs label{font-size:12.5px; color:var(--ink-soft); font-family:var(--mono);}
+  .ruffini-inputs input{
+    font-family:var(--mono); font-size:18px; width:64px; padding:9px 6px;
+    border:1.5px solid var(--grid-line); border-radius:8px; background:var(--paper); color:var(--ink); text-align:center;
+  }
+  .ruffini-inputs .c-field input{border-color:var(--plum); width:64px;}
+
+  table.ruffini{
+    border-collapse:collapse; margin:20px auto; font-family:var(--mono); font-size:16px;
+  }
+  table.ruffini td{ width:64px; height:38px; text-align:center; }
+  table.ruffini tr.coefs td{border-bottom:2px solid var(--ink); font-weight:700;}
+  table.ruffini tr.prods td{color:var(--plum); font-size:14px;}
+  table.ruffini tr.result td{font-weight:700; color:var(--amber);}
+  table.ruffini td.rem{background:var(--plum-bg); border-radius:6px; color:var(--plum) !important;}
+  table.ruffini td.cval{
+    font-weight:700; color:var(--plum); border-right:2px solid var(--ink); vertical-align:middle;
+  }
+
+  .quiz-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px;}
+  .quiz-card{border:1.5px solid var(--grid-line); border-radius:10px; padding:16px; background:var(--paper); text-align:center;}
+  .quiz-card .qdec{font-family:var(--mono); font-size:20px; font-weight:700; margin-bottom:12px;}
+  .quiz-card .qbtns{display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
+  .quiz-card .qbtns button{background:#fff; color:var(--ink); border:1.5px solid var(--grid-line); font-size:13px; padding:8px 10px;}
+  .quiz-card.answered .qbtns button{pointer-events:none; opacity:.55;}
+  .quiz-card.answered .qbtns button.correct{background:var(--amber); color:#fff; opacity:1; border-color:var(--amber);}
+  .quiz-card.answered .qbtns button.wrong{background:var(--plum); color:#fff; opacity:1; border-color:var(--plum);}
+  .quiz-card .hint{font-size:12.5px; color:var(--ink-soft); margin-top:8px; min-height:16px;}
+  .score{font-family:var(--mono); font-size:14px; text-align:right; color:var(--ink-soft); margin-bottom:10px;}
+
+  footer{text-align:center; color:var(--ink-soft); font-size:13px; padding:40px 20px 60px;}
+
+  @media (max-width:600px){ .hero{padding:30px 16px 24px;} .card, .practice-block{padding:18px;} }
+</style>
+</head>
+<body>
+
+<div class="wrap" style="padding-top:0;">
+  <a class="backlink" href="../index.html">← Review Website Math´s Cemga</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow">Matemáticas · Grado 8° · Álgebra</span>
+  <div class="title-block">
+    <span class="num">Taller de</span>
+    <span class="bar"></span>
+    <span class="den">Polinomios</span>
+  </div>
+  <p class="sub">Guía de estudio para sumar, restar, multiplicar y dividir polinomios — incluyendo división sintética y el teorema del residuo.</p>
+</header>
+
+<main class="wrap">
+
+  <div class="callout">
+    📘 <strong>¿Qué es un polinomio?</strong> Es una expresión formada por la suma de <strong>términos</strong>. Cada término tiene un <strong>coeficiente</strong> (número) y una <strong>variable</strong> elevada a un exponente entero no negativo. El <strong>grado</strong> del polinomio es el exponente más alto que aparece.
+  </div>
+
+  <svg class="diagram" viewBox="0 0 380 130" role="img" aria-label="Anatomía de un término: coeficiente, variable y exponente">
+    <rect x="4" y="4" width="372" height="122" rx="12" fill="#FBEEDD" stroke="#C97A2B" stroke-width="1.5"/>
+    <text x="150" y="72" font-family="ui-monospace,monospace" font-size="42" font-weight="700" fill="#241C15">5</text>
+    <text x="185" y="72" font-family="ui-monospace,monospace" font-size="42" font-weight="700" fill="#241C15">x</text>
+    <text x="212" y="52" font-family="ui-monospace,monospace" font-size="24" font-weight="700" fill="#6B3F63">3</text>
+    <line x1="150" y1="86" x2="170" y2="86" stroke="#C97A2B" stroke-width="2.5"/>
+    <text x="120" y="106" font-size="12" fill="#C97A2B" font-family="sans-serif" text-anchor="middle">coeficiente</text>
+    <line x1="185" y1="86" x2="200" y2="86" stroke="#241C15" stroke-width="2.5"/>
+    <text x="192" y="106" font-size="12" fill="#241C15" font-family="sans-serif" text-anchor="middle">variable</text>
+    <line x1="212" y1="40" x2="222" y2="24" stroke="#6B3F63" stroke-width="2.5"/>
+    <text x="255" y="24" font-size="12" fill="#6B3F63" font-family="sans-serif" text-anchor="middle">exponente</text>
+  </svg>
+
+  <p class="section-lead" style="margin-top:-6px; text-align:center;">Según su número de términos: <strong>monomio</strong> (1 término), <strong>binomio</strong> (2), <strong>trinomio</strong> (3) — más de tres, simplemente “polinomio”.</p>
+
+  <!-- ================= 1. SUMA ================= -->
+  <h2 class="section-title"><span class="n">1</span> Suma de polinomios</h2>
+  <p class="section-lead">Se agrupan y suman los <strong>términos semejantes</strong> (misma variable, mismo exponente).</p>
+
+  <div class="card amber">
+    <h3>Ejemplo</h3>
+    <div class="rule-box">
+      <strong>Regla:</strong>
+      <ul>
+        <li>Ordena ambos polinomios por grado.</li>
+        <li>Suma los coeficientes de los términos con el mismo exponente.</li>
+        <li>Los términos sin pareja bajan igual al resultado.</li>
+      </ul>
+    </div>
+    <div class="example">(3x² − 5x + 2) + (x² + 4x − 7) = (3+1)x² + (−5+4)x + (2−7) = <strong>4x² − x − 5</strong></div>
+  </div>
+
+  <!-- ================= 2. RESTA ================= -->
+  <h2 class="section-title"><span class="n">2</span> Resta de polinomios</h2>
+  <p class="section-lead">Se cambia el signo de <strong>todos</strong> los términos del segundo polinomio y luego se suma.</p>
+
+  <div class="card plum">
+    <h3>Ejemplo</h3>
+    <div class="rule-box">
+      <strong>Regla:</strong>
+      <ul>
+        <li>Aplica el signo menos a cada término del sustraendo (el que se resta).</li>
+        <li>Suma como en el caso anterior, término a término semejante.</li>
+      </ul>
+    </div>
+    <div class="example">(3x² − 5x + 2) − (x² + 4x − 7) = 3x² − 5x + 2 − x² − 4x + 7 = <strong>2x² − 9x + 9</strong></div>
+  </div>
+
+  <!-- ================= 3. MULTIPLICACION ================= -->
+  <h2 class="section-title"><span class="n">3</span> Multiplicación de polinomios</h2>
+  <p class="section-lead">Se aplica la propiedad <strong>distributiva</strong>: cada término del primer polinomio multiplica a cada término del segundo. Al multiplicar potencias de la misma base, los exponentes se <strong>suman</strong>.</p>
+
+  <div class="card slate">
+    <h3>Ley de exponentes</h3>
+    <svg class="diagram" viewBox="0 0 360 90" role="img" aria-label="x elevado a a, por x elevado a b, es igual a x elevado a a más b">
+      <rect x="4" y="4" width="352" height="82" rx="12" fill="#E4EEF1" stroke="#3A5A6B" stroke-width="1.5"/>
+      <text x="40" y="56" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#241C15">xᵃ</text>
+      <text x="95" y="56" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#241C15">×</text>
+      <text x="130" y="56" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#241C15">xᵇ</text>
+      <text x="185" y="56" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#3A5A6B">=</text>
+      <text x="225" y="56" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#3A5A6B">x</text>
+      <text x="252" y="40" font-family="ui-monospace,monospace" font-size="20" font-weight="700" fill="#3A5A6B">a+b</text>
+    </svg>
+
+    <div class="rule-box">
+      <strong>Monomio × polinomio:</strong> multiplica el monomio por cada término.
+    </div>
+    <div class="example">3x²(2x − 5) = 6x³ − 15x²</div>
+
+    <div class="rule-box" style="margin-top:14px;">
+      <strong>Binomio × binomio (método FOIL):</strong> Primero, Fuera (exteriores), Interior, Último.
+    </div>
+    <div class="example">(x + 3)(x − 2) = x·x + x·(−2) + 3·x + 3·(−2) = x² − 2x + 3x − 6 = <strong>x² + x − 6</strong></div>
+  </div>
+
+  <!-- ================= 4. DIVISION ================= -->
+  <h2 class="section-title"><span class="n">4</span> División de polinomios</h2>
+  <p class="section-lead">Existen dos caminos: la <strong>división larga</strong> (para cualquier divisor) y la <strong>división sintética</strong> (atajo cuando el divisor es de la forma <em>x − c</em>).</p>
+
+  <div class="card amber">
+    <h3>4.1 División larga — idea general</h3>
+    <div class="rule-box">
+      <strong>Pasos (igual que dividir números):</strong>
+      <ul>
+        <li>Divide el término de mayor grado del dividendo entre el de mayor grado del divisor.</li>
+        <li>Multiplica ese resultado por todo el divisor y réstalo del dividendo.</li>
+        <li>Repite con el residuo obtenido hasta que su grado sea menor que el del divisor.</li>
+      </ul>
+    </div>
+    <div class="example">(x² + 5x + 6) ÷ (x + 2) → x·(x+2)=x²+2x, resta → 3x+6 → 3·(x+2)=3x+6, resta → 0 &nbsp;⟹&nbsp; cociente <strong>x + 3</strong>, residuo <strong>0</strong></div>
+  </div>
+
+  <div class="card plum">
+    <h3>4.2 División sintética (Ruffini)</h3>
+    <p style="font-size:14.5px; color:var(--ink-soft); margin-top:-4px;">Solo funciona cuando divides entre <strong>(x − c)</strong>. Es un atajo que usa solo los coeficientes.</p>
+    <div class="rule-box">
+      <strong>Pasos:</strong>
+      <ul>
+        <li>Escribe los coeficientes del dividendo en fila (completa con 0 los términos que falten).</li>
+        <li>Baja el primer coeficiente tal cual.</li>
+        <li>Multiplícalo por <em>c</em> y súmalo al siguiente coeficiente. Repite hasta el final.</li>
+        <li>El último número es el <strong>residuo</strong>; los anteriores son los coeficientes del <strong>cociente</strong> (un grado menos que el dividendo).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card slate">
+    <h3>4.3 Teorema del residuo</h3>
+    <div class="rule-box">
+      Si divides un polinomio <strong>P(x)</strong> entre <strong>(x − c)</strong>, el residuo de esa división es exactamente <strong>P(c)</strong> — el valor de evaluar el polinomio en x = c. Así, la división sintética también sirve para evaluar polinomios sin sustituir directamente.
+    </div>
+    <div class="example">Si P(x) = x³ − 4x + 1 y divides entre (x − 2), el residuo obtenido por Ruffini será igual a P(2) = 2³ − 4(2) + 1 = 1.</div>
+  </div>
+
+  <!-- ================= RESUMEN ================= -->
+  <h2 class="section-title">Resumen rápido</h2>
+  <table class="summary">
+    <tr><th>Operación</th><th>Idea clave</th></tr>
+    <tr><td>Suma</td><td>Suma coeficientes de términos semejantes</td></tr>
+    <tr><td>Resta</td><td>Cambia el signo del segundo polinomio y suma</td></tr>
+    <tr><td>Multiplicación</td><td>Distribuye cada término; suma los exponentes</td></tr>
+    <tr><td>División sintética</td><td>Baja, multiplica por c, suma — repite; el último valor es el residuo</td></tr>
+    <tr><td>Teorema del residuo</td><td>El residuo de dividir entre (x − c) es P(c)</td></tr>
+  </table>
+
+  <div class="callout tip">
+    🎯 <strong>Para practicar:</strong> identifica bien los términos semejantes antes de sumar o restar, no olvides sumar exponentes al multiplicar, y en la división sintética revisa que no falte completar ningún término con coeficiente 0.
+  </div>
+
+  <!-- ================= PRACTICA ================= -->
+  <h2 class="section-title" id="practica">✏️ A practicar</h2>
+  <p class="section-lead">Cuatro formas de poner a prueba lo que aprendiste.</p>
+
+  <!-- QUIZ: grado del polinomio -->
+  <div class="practice-block">
+    <h3>1. ¿Cuál es el grado del polinomio?</h3>
+    <p class="desc">Observa cada polinomio y selecciona su grado (el exponente más alto).</p>
+    <div class="score" id="quiz-score">Aciertos: 0 / 0</div>
+    <div class="quiz-grid" id="quiz-grid"></div>
+    <div class="action-row"><button class="secondary" id="btn-quiz-reset">Reiniciar quiz</button></div>
+  </div>
+
+  <!-- SUMA Y RESTA -->
+  <div class="practice-block">
+    <h3>2. Suma y resta de polinomios</h3>
+    <p class="desc">Calcula el resultado y escribe los coeficientes de x², x y el término independiente.</p>
+
+    <div class="type-buttons" id="sr-buttons">
+      <button data-op="suma" class="active">Suma</button>
+      <button data-op="resta">Resta</button>
+    </div>
+
+    <div class="poly-display" id="sr-display">—</div>
+
+    <div class="answer-row">
+      <div class="term"><input type="text" id="sr-x2" inputmode="numeric"><span class="lbl">x²</span></div>
+      <div class="term"><input type="text" id="sr-x1" inputmode="numeric"><span class="lbl">x</span></div>
+      <div class="term"><input type="text" id="sr-x0" inputmode="numeric"><span class="lbl">const.</span></div>
+      <button id="sr-check">Comprobar</button>
+    </div>
+
+    <div class="feedback" id="sr-feedback"></div>
+    <div class="result-box" id="sr-solution"></div>
+    <div class="action-row">
+      <button class="secondary" id="sr-solution-btn">Ver solución paso a paso</button>
+      <button id="sr-new">Nuevo ejercicio</button>
+    </div>
+  </div>
+
+  <!-- MULTIPLICACION -->
+  <div class="practice-block">
+    <h3>3. Multiplicación de polinomios</h3>
+    <p class="desc">Multiplica y escribe los coeficientes del resultado (x², x y término independiente).</p>
+
+    <div class="type-buttons" id="mul-buttons">
+      <button data-op="binomio" class="active">Binomio × Binomio</button>
+      <button data-op="monomio">Monomio × Binomio</button>
+    </div>
+
+    <div class="poly-display" id="mul-display">—</div>
+
+    <div class="answer-row">
+      <div class="term"><input type="text" id="mul-x2" inputmode="numeric"><span class="lbl">x²</span></div>
+      <div class="term"><input type="text" id="mul-x1" inputmode="numeric"><span class="lbl">x</span></div>
+      <div class="term"><input type="text" id="mul-x0" inputmode="numeric"><span class="lbl">const.</span></div>
+      <button id="mul-check">Comprobar</button>
+    </div>
+
+    <div class="feedback" id="mul-feedback"></div>
+    <div class="result-box" id="mul-solution"></div>
+    <div class="action-row">
+      <button class="secondary" id="mul-solution-btn">Ver solución paso a paso</button>
+      <button id="mul-new">Nuevo ejercicio</button>
+    </div>
+  </div>
+
+  <!-- DIVISION SINTETICA -->
+  <div class="practice-block">
+    <h3>4. Calculadora de división sintética y teorema del residuo</h3>
+    <p class="desc">Escribe los coeficientes de un polinomio de grado 3 (usa 0 si algún término no aparece) y el valor de c para dividir entre (x − c).</p>
+
+    <div class="ruffini-inputs">
+      <div class="field"><label>x³</label><input type="text" id="rf-a3" inputmode="numeric" value="2"></div>
+      <div class="field"><label>x²</label><input type="text" id="rf-a2" inputmode="numeric" value="-3"></div>
+      <div class="field"><label>x</label><input type="text" id="rf-a1" inputmode="numeric" value="0"></div>
+      <div class="field"><label>const.</label><input type="text" id="rf-a0" inputmode="numeric" value="5"></div>
+      <div class="field c-field"><label>c (x − c)</label><input type="text" id="rf-c" inputmode="numeric" value="2"></div>
+      <button id="rf-calc">Dividir</button>
+    </div>
+
+    <div id="rf-output"></div>
+  </div>
+
+</main>
+
+<footer>Guía de estudio · Taller de Polinomios · Grado 8° · Review Website Math´s Cemga</footer>
+
+<script>
+(function(){
+
+  function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  function randNonZero(min,max){ let n=0; while(n===0){ n=randInt(min,max); } return n; }
+
+  function termStr(coef, powerLabel, isFirst){
+    if(coef === 0) return '';
+    const abs = Math.abs(coef);
+    const sign = coef < 0 ? '−' : (isFirst ? '' : '+');
+    const spacedSign = isFirst ? sign : ' ' + sign + ' ';
+    let coefPart = (abs === 1 && powerLabel !== '') ? '' : String(abs);
+    return spacedSign + coefPart + powerLabel;
+  }
+
+  function polyStr3(c2,c1,c0){
+    let out = '';
+    let first = true;
+    if(c2 !== 0){ out += termStr(c2, 'x²', first); first = false; }
+    if(c1 !== 0){ out += termStr(c1, 'x', first); first = false; }
+    if(c0 !== 0){ out += termStr(c0, '', first); first = false; }
+    if(out === '') out = '0';
+    return out.trim();
+  }
+
+  function polyStr2(c1,c0){
+    let out = '';
+    let first = true;
+    if(c1 !== 0){ out += termStr(c1, 'x', first); first = false; }
+    if(c0 !== 0){ out += termStr(c0, '', first); first = false; }
+    if(out === '') out = '0';
+    return out.trim();
+  }
+
+  // ---------------- QUIZ: grado del polinomio ----------------
+  var quizBank = [
+    {label:'5x³ − 2x + 1', grade:3},
+    {label:'7x + 4', grade:1},
+    {label:'x² − 9', grade:2},
+    {label:'−3', grade:0},
+    {label:'8x⁴ + x³ − x', grade:4},
+    {label:'2x² + 5x − 6', grade:2}
+  ];
+  var qScore = {correct:0, total:0};
+
+  function updateQuizScore(){
+    document.getElementById('quiz-score').textContent = 'Aciertos: ' + qScore.correct + ' / ' + qScore.total;
+  }
+
+  function buildQuiz(){
+    qScore = {correct:0, total:0};
+    updateQuizScore();
+    var grid = document.getElementById('quiz-grid');
+    grid.innerHTML = '';
+    quizBank.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.innerHTML =
+        '<div class="qdec">' + item.label + '</div>' +
+        '<div class="qbtns">' +
+          [0,1,2,3,4].map(function(g){ return '<button data-g="'+g+'">Grado '+g+'</button>'; }).join('') +
+        '</div>' +
+        '<div class="hint"></div>';
+      card.querySelectorAll('.qbtns button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(card.classList.contains('answered')) return;
+          card.classList.add('answered');
+          qScore.total++;
+          var chosen = parseInt(btn.getAttribute('data-g'),10);
+          var hintEl = card.querySelector('.hint');
+          if(chosen === item.grade){
+            btn.classList.add('correct');
+            qScore.correct++;
+            hintEl.textContent = '¡Correcto! El exponente más alto es ' + item.grade + '.';
+          } else {
+            btn.classList.add('wrong');
+            card.querySelector('[data-g="'+item.grade+'"]').classList.add('correct');
+            hintEl.textContent = 'Era grado ' + item.grade + '.';
+          }
+          updateQuizScore();
+        });
+      });
+      grid.appendChild(card);
+    });
+  }
+  document.getElementById('btn-quiz-reset').addEventListener('click', buildQuiz);
+  buildQuiz();
+
+  // ---------------- SUMA Y RESTA ----------------
+  var srOp = 'suma';
+  var srCurrent = null;
+
+  function genSR(){
+    var A = [randNonZero(-9,9), randInt(-9,9), randInt(-9,9)];
+    var B = [randNonZero(-9,9), randInt(-9,9), randInt(-9,9)];
+    var result;
+    if(srOp === 'suma'){
+      result = [A[0]+B[0], A[1]+B[1], A[2]+B[2]];
+    } else {
+      result = [A[0]-B[0], A[1]-B[1], A[2]-B[2]];
+    }
+    srCurrent = {A:A, B:B, result:result};
+    var opSym = srOp === 'suma' ? '+' : '−';
+    document.getElementById('sr-display').innerHTML =
+      '(' + polyStr3(A[0],A[1],A[2]) + ') <span class="op">' + opSym + '</span> (' + polyStr3(B[0],B[1],B[2]) + ')';
+    ['sr-x2','sr-x1','sr-x0'].forEach(function(id){ document.getElementById(id).value = ''; });
+    document.getElementById('sr-feedback').textContent = '';
+    document.getElementById('sr-feedback').className = 'feedback';
+    var sol = document.getElementById('sr-solution');
+    sol.className = 'result-box'; sol.innerHTML = '';
+  }
+
+  document.getElementById('sr-buttons').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    document.querySelectorAll('#sr-buttons button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    srOp = btn.getAttribute('data-op');
+    genSR();
+  });
+  document.getElementById('sr-new').addEventListener('click', genSR);
+
+  document.getElementById('sr-check').addEventListener('click', function(){
+    var u2 = parseInt(document.getElementById('sr-x2').value,10);
+    var u1 = parseInt(document.getElementById('sr-x1').value,10);
+    var u0 = parseInt(document.getElementById('sr-x0').value,10);
+    var fb = document.getElementById('sr-feedback');
+    if(isNaN(u2)||isNaN(u1)||isNaN(u0)){
+      fb.textContent = 'Completa los tres coeficientes.'; fb.className='feedback bad'; return;
+    }
+    var r = srCurrent.result;
+    if(u2===r[0] && u1===r[1] && u0===r[2]){
+      fb.textContent = '✅ ¡Correcto! ' + polyStr3(r[0],r[1],r[2]);
+      fb.className = 'feedback ok';
+    } else {
+      fb.textContent = '❌ Todavía no. Revisa los términos semejantes.';
+      fb.className = 'feedback bad';
+    }
+  });
+
+  document.getElementById('sr-solution-btn').addEventListener('click', function(){
+    var A = srCurrent.A, B = srCurrent.B, r = srCurrent.result;
+    var opSym = srOp === 'suma' ? '+' : '−';
+    var sol = document.getElementById('sr-solution');
+    sol.className = 'result-box show';
+    sol.innerHTML =
+      '<ol class="steps">' +
+      '<li>x²: ' + A[0] + ' ' + opSym + ' (' + B[0] + ') = <strong>' + r[0] + '</strong></li>' +
+      '<li>x: ' + A[1] + ' ' + opSym + ' (' + B[1] + ') = <strong>' + r[1] + '</strong></li>' +
+      '<li>constante: ' + A[2] + ' ' + opSym + ' (' + B[2] + ') = <strong>' + r[2] + '</strong></li>' +
+      '</ol>Resultado: <span class="frac-final">' + polyStr3(r[0],r[1],r[2]) + '</span>';
+  });
+
+  genSR();
+
+  // ---------------- MULTIPLICACION ----------------
+  var mulOp = 'binomio';
+  var mulCurrent = null;
+
+  function genMul(){
+    if(mulOp === 'binomio'){
+      var A = [randNonZero(-6,6), randInt(-6,6)];
+      var B = [randNonZero(-6,6), randInt(-6,6)];
+      var x2 = A[0]*B[0];
+      var x1 = A[0]*B[1] + A[1]*B[0];
+      var x0 = A[1]*B[1];
+      mulCurrent = {type:'binomio', A:A, B:B, result:[x2,x1,x0]};
+      document.getElementById('mul-display').innerHTML =
+        '(' + polyStr2(A[0],A[1]) + ') <span class="op">×</span> (' + polyStr2(B[0],B[1]) + ')';
+    } else {
+      var m = randNonZero(-6,6);
+      var Bn = [randNonZero(-6,6), randInt(-6,6)];
+      var x2b = m*Bn[0];
+      var x1b = m*Bn[1];
+      mulCurrent = {type:'monomio', m:m, B:Bn, result:[x2b, x1b, 0]};
+      document.getElementById('mul-display').innerHTML =
+        polyStr2(m,0) + ' <span class="op">×</span> (' + polyStr2(Bn[0],Bn[1]) + ')';
+    }
+    ['mul-x2','mul-x1','mul-x0'].forEach(function(id){ document.getElementById(id).value = ''; });
+    document.getElementById('mul-feedback').textContent = '';
+    document.getElementById('mul-feedback').className = 'feedback';
+    var sol = document.getElementById('mul-solution');
+    sol.className = 'result-box'; sol.innerHTML = '';
+  }
+
+  document.getElementById('mul-buttons').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    document.querySelectorAll('#mul-buttons button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    mulOp = btn.getAttribute('data-op');
+    genMul();
+  });
+  document.getElementById('mul-new').addEventListener('click', genMul);
+
+  document.getElementById('mul-check').addEventListener('click', function(){
+    var u2 = parseInt(document.getElementById('mul-x2').value,10);
+    var u1 = parseInt(document.getElementById('mul-x1').value,10);
+    var u0 = parseInt(document.getElementById('mul-x0').value,10);
+    var fb = document.getElementById('mul-feedback');
+    if(isNaN(u2)||isNaN(u1)||isNaN(u0)){
+      fb.textContent = 'Completa los tres coeficientes (usa 0 si no hay término).'; fb.className='feedback bad'; return;
+    }
+    var r = mulCurrent.result;
+    if(u2===r[0] && u1===r[1] && u0===r[2]){
+      fb.textContent = '✅ ¡Correcto! ' + polyStr3(r[0],r[1],r[2]);
+      fb.className = 'feedback ok';
+    } else {
+      fb.textContent = '❌ Todavía no. Revisa la distribución de cada término.';
+      fb.className = 'feedback bad';
+    }
+  });
+
+  document.getElementById('mul-solution-btn').addEventListener('click', function(){
+    var sol = document.getElementById('mul-solution');
+    sol.className = 'result-box show';
+    var r = mulCurrent.result;
+    if(mulCurrent.type === 'binomio'){
+      var A = mulCurrent.A, B = mulCurrent.B;
+      sol.innerHTML =
+        '<ol class="steps">' +
+        '<li>Fuera: ' + A[0] + 'x · ' + B[0] + 'x = <strong>' + (A[0]*B[0]) + 'x²</strong></li>' +
+        '<li>Exteriores: ' + A[0] + 'x · (' + B[1] + ') = <strong>' + (A[0]*B[1]) + 'x</strong></li>' +
+        '<li>Interior: (' + A[1] + ') · ' + B[0] + 'x = <strong>' + (A[1]*B[0]) + 'x</strong></li>' +
+        '<li>Último: (' + A[1] + ') · (' + B[1] + ') = <strong>' + (A[1]*B[1]) + '</strong></li>' +
+        '<li>Suma los términos semejantes en x: ' + (A[0]*B[1]) + 'x + ' + (A[1]*B[0]) + 'x = <strong>' + r[1] + 'x</strong></li>' +
+        '</ol>Resultado: <span class="frac-final">' + polyStr3(r[0],r[1],r[2]) + '</span>';
+    } else {
+      var m = mulCurrent.m, B2 = mulCurrent.B;
+      sol.innerHTML =
+        '<ol class="steps">' +
+        '<li>' + m + 'x · ' + B2[0] + 'x = <strong>' + (m*B2[0]) + 'x²</strong></li>' +
+        '<li>' + m + 'x · (' + B2[1] + ') = <strong>' + (m*B2[1]) + 'x</strong></li>' +
+        '</ol>Resultado: <span class="frac-final">' + polyStr3(r[0],r[1],r[2]) + '</span>';
+    }
+  });
+
+  genMul();
+
+  // ---------------- DIVISION SINTETICA ----------------
+  document.getElementById('rf-calc').addEventListener('click', function(){
+    var a3 = parseInt(document.getElementById('rf-a3').value,10);
+    var a2 = parseInt(document.getElementById('rf-a2').value,10);
+    var a1 = parseInt(document.getElementById('rf-a1').value,10);
+    var a0 = parseInt(document.getElementById('rf-a0').value,10);
+    var c  = parseInt(document.getElementById('rf-c').value,10);
+    var out = document.getElementById('rf-output');
+
+    if([a3,a2,a1,a0,c].some(isNaN)){
+      out.innerHTML = '<div class="result-box show">Completa todos los campos con números enteros.</div>';
+      return;
+    }
+
+    var coefs = [a3,a2,a1,a0];
+    var result = [coefs[0]];
+    var prods = [null];
+    for(var i=1;i<coefs.length;i++){
+      var p = c*result[i-1];
+      prods.push(p);
+      result.push(coefs[i]+p);
+    }
+    var remainder = result[result.length-1];
+    var quotient = result.slice(0, result.length-1);
+
+    var tableHTML = '<table class="ruffini"><tr class="coefs"><td class="cval">c=' + c + '</td>' +
+      coefs.map(function(v){ return '<td>'+v+'</td>'; }).join('') + '</tr>' +
+      '<tr class="prods"><td></td>' +
+      prods.map(function(v){ return '<td>'+(v===null?'':v)+'</td>'; }).join('') + '</tr>' +
+      '<tr class="result"><td></td>' +
+      result.map(function(v,idx){ return idx===result.length-1 ? '<td class="rem">'+v+'</td>' : '<td>'+v+'</td>'; }).join('') +
+      '</tr></table>';
+
+    var evalP = a3*Math.pow(c,3) + a2*Math.pow(c,2) + a1*c + a0;
+
+    out.innerHTML =
+      '<div class="result-box show">' +
+      tableHTML +
+      'Cociente: <strong>' + polyStr3(quotient[0], quotient[1], quotient[2]) + '</strong><br>' +
+      'Residuo: <span class="frac-final">' + remainder + '</span>' +
+      '<div class="rule-box" style="background:var(--plum-bg); margin-top:14px;">Teorema del residuo: P(' + c + ') = ' + a3 + '(' + c + ')³ + ' + a2 + '(' + c + ')² + ' + a1 + '(' + c + ') + ' + a0 + ' = <strong>' + evalP + '</strong>. ' +
+      (evalP === remainder ? '¡Coincide con el residuo! ✅' : '') + '</div>' +
+      '</div>';
+  });
+
+  document.getElementById('rf-calc').click();
+
+})();
+</script>
+
+</body>
+</html>
